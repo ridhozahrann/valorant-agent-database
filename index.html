@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VALORANT Agent Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-v">V</span><span class="logo-text">ALORANT</span>
+        <span class="logo-tag">AGENT DATABASE</span>
+      </div>
+      <div class="header-controls">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="SEARCH AGENT..." autocomplete="off"/>
+        </div>
+        <div class="filter-wrap">
+          <select id="roleFilter">
+            <option value="">ALL ROLES</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="header-line"></div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <span id="agentCount" class="count-badge">--</span>
+      <span class="section-label">AGENTS FOUND</span>
+      <div class="title-line"></div>
+    </div>
+
+    <div id="agentGrid" class="agent-grid"></div>
+
+    <div id="loadingState" class="loading-state">
+      <div class="spinner"></div>
+      <p>FETCHING AGENT DATA...</p>
+    </div>
+
+    <div id="errorState" class="error-state hidden">
+      <p>⚠ FAILED TO LOAD DATA</p>
+      <button onclick="loadAgents()">RETRY</button>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-inner" id="modalInner"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
